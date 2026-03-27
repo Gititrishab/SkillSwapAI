@@ -1,6 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { Navbar } from '@/components/Navbar'
+import NotificationBar from '@/components/NotificationBar'
 import { NotificationProvider } from '@/context/NotificationContext'
 
 export default async function AuthenticatedLayout({
@@ -30,6 +31,7 @@ export default async function AuthenticatedLayout({
         <main className="max-w-6xl mx-auto px-6 py-8">
           {children}
         </main>
+        <NotificationBar userId={session.user.id} />
       </NotificationProvider>
     </div>
   )

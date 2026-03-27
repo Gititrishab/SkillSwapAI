@@ -7,14 +7,15 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { acceptSwapRequest, rejectSwapRequest } from '@/app/actions/swaps'
 import { toast } from 'sonner'
+import { useNotificationState } from '@/context/NotificationContext'
 
 interface NotificationBarProps {
-  isOpen: boolean
-  onClose: () => void
   userId: string
 }
 
-export default function NotificationBar({ isOpen, onClose, userId }: NotificationBarProps) {
+export default function NotificationBar({ userId }: NotificationBarProps) {
+  const { isBarOpen: isOpen, setIsBarOpen: setIsOpen } = useNotificationState()
+  const onClose = () => setIsOpen(false)
   const [swaps, setSwaps] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [isPending, startTransition] = useTransition()
@@ -104,7 +105,7 @@ export default function NotificationBar({ isOpen, onClose, userId }: Notificatio
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md z-[90]"
           />
 
           <motion.div
@@ -112,7 +113,7 @@ export default function NotificationBar({ isOpen, onClose, userId }: Notificatio
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 220 }}
-            className="fixed right-0 top-0 bottom-0 w-full max-w-sm bg-zinc-950 border-l border-white/[0.05] z-[70] shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col"
+            className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-zinc-950 border-l border-white/[0.05] z-[100] shadow-[0_40px_100px_rgba(0,0,0,0.8)] flex flex-col"
           >
             {/* Header */}
             <div className="p-8 border-b border-white/[0.05] bg-zinc-950">
